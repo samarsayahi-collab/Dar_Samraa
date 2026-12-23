@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Boutique Dar Samra — Galerie &amp; Commandes</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar is-sticky" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="index.html">
+                <strong>Dar Samra</strong>
+            </a>
+
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="menuPrincipal">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="menuPrincipal" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="index.html">Portfolio</a>
+                <a class="navbar-item" href="#galerie">Galerie</a>
+                <a class="navbar-item" href="#panier">Panier (<span id="cart-count">0</span>)</a>
+                <a class="navbar-item" href="#commande">Commander</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- EN-TÊTE BOUTIQUE -->
+    <section class="hero is-small is-light">
+        <div class="hero-body">
+            <div class="container">
+                <span class="tag is-primary is-light mb-2">Collection Dar Samra</span>
+                <h1 class="title is-1">Boutique &amp; Galerie</h1>
+                <p class="subtitle is-4">
+                    Dix œuvres originales, dix expressions de l'univers de Samar Sayahi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE & FILTRES -->
+    <section class="section" id="galerie">
+        <div class="container">
+            <div class="level mb-5">
+                <div class="level-left">
+                    <div class="buttons" id="shop-filters">
+                        <button type="button" class="button is-primary is-small shop-filter is-active" data-category="all">
+                            Toutes (10)
+                        </button>
+                        <button type="button" class="button is-light is-small shop-filter" data-category="portraits">
+                            Portraits &amp; Patrimoine
+                        </button>
+                        <button type="button" class="button is-light is-small shop-filter" data-category="broderie">
+                            Broderie &amp; Mixte
+                        </button>
+                        <button type="button" class="button is-light is-small shop-filter" data-category="abstrait">
+                            Cubisme &amp; Couleurs
+                        </button>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <a class="button is-link is-outlined is-small" href="#panier">
+                        Voir le panier (<span id="cart-count-inline">0</span>)
+                    </a>
+                </div>
+            </div>
+
+            <div class="columns is-multiline" id="catalogue-oeuvres">
+                <!-- 1 -->
+                <div class="column is-4 shop-item" data-category="broderie">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/cafe-brode.jpeg" alt="L'instant suspendu — toile brodée d'une tasse de café">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">L'instant suspendu</p>
+                            <p class="mb-3">
+                                Toile minimaliste mêlant peinture et broderie : un trait noir figurant une main tenant une tasse fumante, encadré de nuages bruns et ocre.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">95 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="L'instant suspendu" data-price="95">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="L'instant suspendu" data-image="images/cafe-brode.jpeg" data-price="95" data-desc="Toile minimaliste mêlant peinture et broderie : un trait noir figurant une main tenant une tasse fumante, encadré de nuages bruns et ocre.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="column is-4 shop-item" data-category="portraits">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/cartes.jpeg" alt="Les reines du hasard — scène de trois femmes jouant aux cartes">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Les reines du hasard</p>
+                            <p class="mb-3">
+                                Scène chaleureuse et colorée réunissant trois femmes autour d'un jeu de cartes sur un tapis rose à motifs, avec détails en relief et perles.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">125 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="Les reines du hasard" data-price="125">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="Les reines du hasard" data-image="images/cartes.jpeg" data-price="125" data-desc="Scène chaleureuse et colorée réunissant trois femmes autour d'un jeu de cartes sur un tapis rose à motifs, avec détails en relief et perles.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="column is-4 shop-item" data-category="portraits">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/keffieh.jpeg" alt="L'âme de la Palestine — portrait au keffieh et pastèque">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">L'âme de la Palestine</p>
+                            <p class="mb-3">
+                                Portrait symbolique encadré d'une arche en pierre, orné d'un keffieh, d'une boucle clé, de branches d'olivier, de grenades et de motifs de pastèque.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">150 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="L'âme de la Palestine" data-price="150">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="L'âme de la Palestine" data-image="images/keffieh.jpeg" data-price="150" data-desc="Portrait symbolique encadré d'une arche en pierre, orné d'un keffieh, d'une boucle clé, de branches d'olivier, de grenades et de motifs de pastèque.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="column is-4 shop-item" data-category="abstrait">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/la-violoniste.jpeg" alt="Quand la musique résiste — violoniste aux cheveux bleus">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Quand la musique résiste</p>
+                            <p class="mb-3">
+                                Composition expressive aux aplats rouge, vert et bleu, où une musicienne aux yeux clos joue un violon orangé mêlé à une clé de sol et un clavier.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">130 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="Quand la musique résiste" data-price="130">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="Quand la musique résiste" data-image="images/la-violoniste.jpeg" data-price="130" data-desc="Composition expressive aux aplats rouge, vert et bleu, où une musicienne aux yeux clos joue un violon orangé mêlé à une clé de sol et un clavier.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="column is-4 shop-item" data-category="broderie">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/oiseaux-brodes.jpeg" alt="L'envol intérieur — buste brodé, fleurs rouges et oiseaux bleus">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">L'envol intérieur</p>
+                            <p class="mb-3">
+                                Technique mixte associant peinture et broderie : un buste noir entouré de fleurs rouges en relief d'où s'élèvent trois oiseaux bleu turquoise.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">105 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="L'envol intérieur" data-price="105">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="L'envol intérieur" data-image="images/oiseaux-brodes.jpeg" data-price="105" data-desc="Technique mixte associant peinture et broderie : un buste noir entouré de fleurs rouges en relief d'où s'élèvent trois oiseaux bleu turquoise.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="column is-4 shop-item" data-category="portraits">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/oud.jpeg" alt="Le joueur de oud — musicien en chéchia et tunique bleue">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Le joueur de oud</p>
+                            <p class="mb-3">
+                                Portrait patrimonial dans une arche dorée : un joueur de oud coiffé d'une chéchia rouge et d'une rose, accompagné de calligraphie arabe.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">140 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="Le joueur de oud" data-price="140">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="Le joueur de oud" data-image="images/oud.jpeg" data-price="140" data-desc="Portrait patrimonial dans une arche dorée : un joueur de oud coiffé d'une chéchia rouge et d'une rose, accompagné de calligraphie arabe.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="column is-4 shop-item" data-category="abstrait">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/regard-cache.jpeg" alt="Ce que les yeux taisent — figure aux fragments colorés et yeux">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Ce que les yeux taisent</p>
+                            <p class="mb-3">
+                                Toile vibrante en mosaïque chromatique où une figure se couvre les yeux, entourée de branches, d'un oiseau et d'yeux vigilants.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">160 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="Ce que les yeux taisent" data-price="160">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="Ce que les yeux taisent" data-image="images/regard-cache.jpeg" data-price="160" data-desc="Toile vibrante en mosaïque chromatique où une figure se couvre les yeux, entourée de branches, d'un oiseau et d'yeux vigilants.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="column is-4 shop-item" data-category="abstrait">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/tournesols.jpeg" alt="Nuit étoilée aux tournesols — portrait sous un ciel tourbillonnant">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Nuit étoilée aux tournesols</p>
+                            <p class="mb-3">
+                                Portrait poétique à la chevelure corail sous un ciel nocturne tourbillonnant inspiré de Van Gogh, entouré de tournesols dorés.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">120 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="Nuit étoilée aux tournesols" data-price="120">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="Nuit étoilée aux tournesols" data-image="images/tournesols.jpeg" data-price="120" data-desc="Portrait poétique à la chevelure corail sous un ciel nocturne tourbillonnant inspiré de Van Gogh, entouré de tournesols dorés.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="column is-4 shop-item" data-category="portraits">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/visage-africain.jpeg" alt="Visage aux motifs — portrait géométrique et ornements">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">Visage aux motifs</p>
+                            <p class="mb-3">
+                                Portrait graphique riche en contrastes et en motifs ethniques (losanges, rosaces, rayures bleues et touches dorées en relief).
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">135 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="Visage aux motifs" data-price="135">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="Visage aux motifs" data-image="images/visage-africain.jpeg" data-price="135" data-desc="Portrait graphique riche en contrastes et en motifs ethniques (losanges, rosaces, rayures bleues et touches dorées en relief).">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div class="column is-4 shop-item" data-category="abstrait">
+                    <div class="card gallery-card">
+                        <div class="card-image">
+                            <figure class="image">
+                                <img src="images/visages-cubistes.jpeg" alt="L'âme en géométrie — double visage cubiste encadré">
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <p class="title is-5">L'âme en géométrie</p>
+                            <p class="mb-3">
+                                Composition cubiste aux plans bordeaux, bleu, crème et vert, rehaussée de points blancs, d'une fleur sombre et d'un cadre sculpté.
+                            </p>
+                            <p class="has-text-weight-semibold mb-3">145 TND</p>
+                            <div class="buttons">
+                                <button type="button" class="button is-primary is-fullwidth add-to-cart" data-title="L'âme en géométrie" data-price="145">
+                                    Ajouter au panier
+                                </button>
+                                <button type="button" class="button is-light is-small is-fullwidth open-preview" data-title="L'âme en géométrie" data-image="images/visages-cubistes.jpeg" data-price="145" data-desc="Composition cubiste aux plans bordeaux, bleu, crème et vert, rehaussée de points blancs, d'une fleur sombre et d'un cadre sculpté.">
+                                    Aperçu détaillé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANIER & COMMANDE -->
+    <section class="section section-divider" id="panier">
+        <div class="container">
+            <div class="columns is-variable is-5">
+                <div class="column is-6">
+                    <div class="box">
+                        <h2 class="title is-4">Votre panier</h2>
+                        <ul class="content" id="cart-items">
+                            <li>Aucune œuvre sélectionnée pour le moment.</li>
+                        </ul>
+                        <hr>
+                        <p class="title is-5">Total : <span id="cart-total">0</span> TND</p>
+                    </div>
+                </div>
+
+                <div class="column is-6" id="commande">
+                    <form class="box" id="order-form">
+                        <h2 class="title is-4">Finaliser la commande</h2>
+                        <input type="hidden" id="commande-details" name="commande_details">
+                        <input type="hidden" id="commande-total" name="commande_total">
+                        <div class="field">
+                            <label class="label" for="client-nom">Nom complet</label>
+                            <div class="control">
+                                <input class="input" id="client-nom" name="nom" type="text" required placeholder="Votre nom">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="client-email">E-mail</label>
+                            <div class="control">
+                                <input class="input" id="client-email" name="email" type="email" required placeholder="exemple@email.com">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="client-adresse">Adresse de livraison</label>
+                            <div class="control">
+                                <textarea class="textarea" id="client-adresse" name="adresse" rows="2" required placeholder="Ville, rue, code postal"></textarea>
+                            </div>
+                        </div>
+                        <button class="button is-link is-fullwidth" type="submit">Envoyer la demande</button>
+                        <p class="help is-success mt-3" id="order-status"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALE APERÇU ŒUVRE -->
+    <div class="modal" id="preview-modal">
+        <div class="modal-background"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title" id="preview-title">Œuvre</p>
+                <button class="delete" type="button" id="close-preview" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <figure class="image mb-4">
+                    <img id="preview-image" src="" alt="" style="max-height: 420px; object-fit: contain; width: 100%;">
+                </figure>
+                <p id="preview-desc" class="mb-3"></p>
+                <p class="has-text-weight-bold" id="preview-price"></p>
+            </section>
+            <footer class="modal-card-foot">
+                <button type="button" class="button is-primary" id="preview-add-btn">Ajouter au panier</button>
+                <button type="button" class="button" id="cancel-preview">Fermer</button>
+            </footer>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <p><strong>Dar Samra</strong> — Boutique &amp; Portfolio de Samar Sayahi.</p>
+        </div>
+    </footer>
+</body>
+</html>
