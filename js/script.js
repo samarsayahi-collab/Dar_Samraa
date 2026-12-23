@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const STORAGE_KEY = "dar_samra_cart_v1";
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnpvolod";;
-
-    // --- 1. Navigation mobile (Bulma burger) ---
     const burgers = document.querySelectorAll(".navbar-burger");
     burgers.forEach((burger) => {
         burger.addEventListener("click", () => {
@@ -30,8 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
-
-    // --- 2. État du panier ---
     const cartCountEl = document.getElementById("cart-count");
     const cartCountInlineEl = document.getElementById("cart-count-inline");
     const cartItemsEl = document.getElementById("cart-items");
@@ -55,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
         } catch {
-            // Stockage indisponible
+        
         }
     }
 
@@ -119,15 +115,11 @@ document.addEventListener("DOMContentLoaded", () => {
         renderCart();
         setStatus(`"${title}" a été ajouté au panier.`, "is-success");
     }
-
-    // --- 3. Boutons "Ajouter au panier" ---
     document.querySelectorAll(".add-to-cart").forEach((btn) => {
         btn.addEventListener("click", () => {
             addToCart(btn.dataset.title, btn.dataset.price);
         });
     });
-
-    // --- 4. Retirer un article ---
     if (cartItemsEl) {
         cartItemsEl.addEventListener("click", (event) => {
             const target = event.target;
@@ -145,7 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- 5. Filtres de galerie (shop.html) ---
     const filterButtons = document.querySelectorAll(".shop-filter");
     const shopItems = document.querySelectorAll(".shop-item");
 
@@ -166,8 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     });
-
-    // --- 6. Modale d'aperçu détaillée ---
     const modal = document.getElementById("preview-modal");
     const previewTitle = document.getElementById("preview-title");
     const previewImage = document.getElementById("preview-image");
@@ -225,8 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
             closeModal();
         }
     });
-
-    // --- 7. Validation du formulaire de commande (Formspree) ---
     if (orderForm) {
         orderForm.addEventListener("submit", async (event) => {
             event.preventDefault();

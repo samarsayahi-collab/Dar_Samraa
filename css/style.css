@@ -1,4 +1,4 @@
-/* 1. Variables & Base */
+
 :root {
     --surface-card: #ffffff;
     --border-soft: #e6e2dc;
@@ -10,12 +10,10 @@ html {
     scroll-behavior: smooth;
 }
 
-/* 2. Layout */
 .section-divider {
     border-top: 1px solid var(--border-soft);
 }
 
-/* 3. Composants */
 .hero-image {
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
@@ -81,7 +79,6 @@ html {
     border-left: 3px solid currentColor;
 }
 
-/* 4. Responsive */
 @media (max-width: 768px) {
     .gallery-card .card-image img {
         height: 210px;
